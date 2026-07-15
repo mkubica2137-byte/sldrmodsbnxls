@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silly Loading Screen</title>
+    <style>
+        /* The Hypnotic Optical Illusion Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* For maximum silliness */
+            background-color: #222;
+        }
+
+        .illusion-bg {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-radial-gradient(
+                circle,
+                #ff007f,
+                #ff007f 20px,
+                #00ffff 20px,
+                #00ffff 40px
+            );
+            animation: hypnotic-spin 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes hypnotic-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* The Main Container */
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        /* The Toilet */
+        .toilet {
+            font-size: 100px;
+            animation: flush-spin 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 20px white);
+        }
+
+        @keyframes flush-spin {
+            0% { transform: rotate(-20deg) scale(1); }
+            100% { transform: rotate(20deg) scale(1.3); }
+        }
+
+        /* The Flying Poop */
+        .poop {
+            position: absolute;
+            font-size: 60px;
+            animation: fly-poop 4s infinite cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes fly-poop {
+            0% { top: 110%; left: -10%; transform: rotate(0deg); }
+            50% { top: 20%; left: 50%; transform: rotate(180deg) scale(2); }
+            100% { top: -10%; left: 110%; transform: rotate(360deg); }
+        }
+
+        /* The Flying Chair */
+        .chair {
+            position: absolute;
+            font-size: 70px;
+            animation: chair-orbit 5s infinite linear;
+        }
+
+        @keyframes chair-orbit {
+            0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+
+        /* The Silly Text */
+        #loading-text {
+            font-size: 30px;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 30px;
+            border-radius: 20px;
+            border: 3px dashed #ffff00;
+            animation: pulse-text 1.5s infinite;
+        }
+
+        @keyframes pulse-text {
+            0% { transform: scale(1); color: #ffff00; }
+            50% { transform: scale(1.1); color: #ff00ff; }
+            100% { transform: scale(1); color: #ffff00; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The spinning illusion background -->
+    <div class="illusion-bg"></div>
+
+    <!-- The chaotic flying elements -->
+    <div class="poop">💩</div>
+    <div class="chair">🪑</div>
+
+    <!-- The central loader -->
+    <div class="loader-container">
+        <div class="toilet">🚽</div>
+        <div id="loading-text">Flushing the cache...</div>
+    </div>
+
+    <script>
+        // Array of ridiculous phrases
+        const funnyPhrases = [
+            "Flushing the cache... 🚽",
+            "Polishing the poop... 💩",
+            "Applying anti-gravity to chairs... 🪑",
+            "Staring into the illusion... 😵‍💫",
+            "Bribing the server with snacks... 🍕",
+            "Herding digital cats... 🐈",
+            "Downloading more RAM... 💾",
+            "Are we there yet? No. 🛑",
+            "Spinning the hamster wheel faster... 🐹"
+        ];
+
+        const textElement = document.getElementById('loading-text');
+        
+        // Change the text every 2.5 seconds
+        setInterval(() => {
+            const randomIndex = Math.floor(Math.random() * funnyPhrases.length);
+            textElement.innerText = funnyPhrases[randomIndex];
+        }, 2500);
+    </script>
+
+</body>
+</html>
